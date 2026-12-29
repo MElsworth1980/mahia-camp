@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en-NZ"><head><meta name="robots" content="noindex">
+<meta charset="utf-8"><title>Mahia camp walkthrough</title>
+<meta name="claude:search" content="A 3D walk-through of a beach campground that runs in the browser on a phone or laptop. Walk or fly around the campsite, pitches 165 to 168 with tents, gazebos, cars, trailers and a boat, the resort buildings and the beach. Switch between site layouts and times of day. Similar to a first-person open-world game or campsite planner.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f3a4a">
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css"></head><body>
+<canvas id="c" aria-label="3D view of the campground"></canvas>
+<div id="load"><div class="card"><p class="where">Mahia Beach, Aotearoa New Zealand</p><h1>Our camp at Mahia</h1><p id="msg">Loading the beach…</p><div class="bar"><i id="bar"></i></div><button id="go" hidden>Walk in</button><p class="hint" id="hint"></p></div></div>
+<div id="hud" hidden>
+ <header><button id="menuB" aria-expanded="false" aria-controls="menu">Menu</button><span id="place" aria-live="polite"></span></header>
+ <nav id="menu" hidden>
+  <section><h2>Go to</h2><div class="g" id="goto"></div></section>
+  <section><h2>Time of day</h2><div class="g" id="time"></div></section>
+  <section><h2>Camp layout</h2><div class="g" id="lay"></div><h2>Cooking and gazebos</h2><div class="g" id="side"></div><h2>Gazebo shape</h2><div class="g" id="shape"></div><p id="layNote"></p><button id="planB" class="wide">Open the site plan</button></section>
+  <section><h2>Show</h2><div class="g"><button id="tLab" aria-pressed="true">Site numbers</button><button id="tLine" aria-pressed="false">Site outlines</button><button id="tSnd" aria-pressed="false">Sound</button></div></section>
+  <section><h2>Picture quality</h2><div class="g" id="qual"></div></section>
+  <p class="cr">Terrain and aerials: LINZ and Hawke's Bay Regional Council, CC BY 4.0. Map: OpenStreetMap contributors. Materials and skies: Poly Haven, CC0. Regional terrain: Mapzen / AWS Terrain Tiles. Engine: three.js. Not affiliated with the resort.</p>
+ </nav>
+ <div id="stick"><i></i></div>
+ <div id="act"><button id="up" class="fly" aria-label="Fly up">▲</button><button id="dn" class="fly" aria-label="Fly down">▼</button><button id="run" aria-pressed="true">Run</button><button id="flyB" aria-pressed="false">Fly</button></div>
+ <p id="keys"></p><p id="fps" hidden></p>
+</div>
+<dialog id="plan"><div class="pl"><header><h2>Site plan, to scale</h2><button id="planX">Close</button></header><canvas id="pc"></canvas><div id="pt"></div></div></dialog>
+<script type="module" src="js/main.js"></script></body></html>
